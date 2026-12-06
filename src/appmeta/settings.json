@@ -1,0 +1,354 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "account1": {
+      "type": "group",
+      "label": "Account 1",
+      "description": "Leave the secret empty to skip this account.",
+      "fields": {
+        "name": {
+          "type": "string",
+          "label": "Name",
+          "description": "Up to 12 letters, such as GitHub or AWS.",
+          "default": "",
+          "max_length": 12
+        },
+        "secret": {
+          "type": "string",
+          "label": "Secret key",
+          "description": "The setup key from the service, in base32 (letters A-Z and digits 2-7). Spaces and dashes are fine.",
+          "default": "",
+          "max_length": 64,
+          "sensitive": true
+        },
+        "digits": {
+          "type": "enum",
+          "label": "Digits",
+          "default": "6",
+          "options": [
+            {
+              "value": "6",
+              "label": "6"
+            },
+            {
+              "value": "8",
+              "label": "8"
+            }
+          ]
+        },
+        "period": {
+          "type": "enum",
+          "label": "New code every",
+          "default": "30",
+          "options": [
+            {
+              "value": "30",
+              "label": "30 seconds"
+            },
+            {
+              "value": "60",
+              "label": "60 seconds"
+            }
+          ]
+        },
+        "color": {
+          "type": "color",
+          "label": "Color",
+          "description": "For the name and the padlock.",
+          "default": "#4DA3FF"
+        }
+      }
+    },
+    "account2": {
+      "type": "group",
+      "label": "Account 2",
+      "description": "Leave the secret empty to skip this account.",
+      "fields": {
+        "name": {
+          "type": "string",
+          "label": "Name",
+          "description": "Up to 12 letters, such as GitHub or AWS.",
+          "default": "",
+          "max_length": 12
+        },
+        "secret": {
+          "type": "string",
+          "label": "Secret key",
+          "description": "The setup key from the service, in base32 (letters A-Z and digits 2-7). Spaces and dashes are fine.",
+          "default": "",
+          "max_length": 64,
+          "sensitive": true
+        },
+        "digits": {
+          "type": "enum",
+          "label": "Digits",
+          "default": "6",
+          "options": [
+            {
+              "value": "6",
+              "label": "6"
+            },
+            {
+              "value": "8",
+              "label": "8"
+            }
+          ]
+        },
+        "period": {
+          "type": "enum",
+          "label": "New code every",
+          "default": "30",
+          "options": [
+            {
+              "value": "30",
+              "label": "30 seconds"
+            },
+            {
+              "value": "60",
+              "label": "60 seconds"
+            }
+          ]
+        },
+        "color": {
+          "type": "color",
+          "label": "Color",
+          "description": "For the name and the padlock.",
+          "default": "#3DDC84"
+        }
+      }
+    },
+    "account3": {
+      "type": "group",
+      "label": "Account 3",
+      "description": "Leave the secret empty to skip this account.",
+      "fields": {
+        "name": {
+          "type": "string",
+          "label": "Name",
+          "description": "Up to 12 letters, such as GitHub or AWS.",
+          "default": "",
+          "max_length": 12
+        },
+        "secret": {
+          "type": "string",
+          "label": "Secret key",
+          "description": "The setup key from the service, in base32 (letters A-Z and digits 2-7). Spaces and dashes are fine.",
+          "default": "",
+          "max_length": 64,
+          "sensitive": true
+        },
+        "digits": {
+          "type": "enum",
+          "label": "Digits",
+          "default": "6",
+          "options": [
+            {
+              "value": "6",
+              "label": "6"
+            },
+            {
+              "value": "8",
+              "label": "8"
+            }
+          ]
+        },
+        "period": {
+          "type": "enum",
+          "label": "New code every",
+          "default": "30",
+          "options": [
+            {
+              "value": "30",
+              "label": "30 seconds"
+            },
+            {
+              "value": "60",
+              "label": "60 seconds"
+            }
+          ]
+        },
+        "color": {
+          "type": "color",
+          "label": "Color",
+          "description": "For the name and the padlock.",
+          "default": "#FFB020"
+        }
+      }
+    },
+    "account4": {
+      "type": "group",
+      "label": "Account 4",
+      "description": "Leave the secret empty to skip this account.",
+      "fields": {
+        "name": {
+          "type": "string",
+          "label": "Name",
+          "description": "Up to 12 letters, such as GitHub or AWS.",
+          "default": "",
+          "max_length": 12
+        },
+        "secret": {
+          "type": "string",
+          "label": "Secret key",
+          "description": "The setup key from the service, in base32 (letters A-Z and digits 2-7). Spaces and dashes are fine.",
+          "default": "",
+          "max_length": 64,
+          "sensitive": true
+        },
+        "digits": {
+          "type": "enum",
+          "label": "Digits",
+          "default": "6",
+          "options": [
+            {
+              "value": "6",
+              "label": "6"
+            },
+            {
+              "value": "8",
+              "label": "8"
+            }
+          ]
+        },
+        "period": {
+          "type": "enum",
+          "label": "New code every",
+          "default": "30",
+          "options": [
+            {
+              "value": "30",
+              "label": "30 seconds"
+            },
+            {
+              "value": "60",
+              "label": "60 seconds"
+            }
+          ]
+        },
+        "color": {
+          "type": "color",
+          "label": "Color",
+          "description": "For the name and the padlock.",
+          "default": "#FF6B9A"
+        }
+      }
+    },
+    "account5": {
+      "type": "group",
+      "label": "Account 5",
+      "description": "Leave the secret empty to skip this account.",
+      "fields": {
+        "name": {
+          "type": "string",
+          "label": "Name",
+          "description": "Up to 12 letters, such as GitHub or AWS.",
+          "default": "",
+          "max_length": 12
+        },
+        "secret": {
+          "type": "string",
+          "label": "Secret key",
+          "description": "The setup key from the service, in base32 (letters A-Z and digits 2-7). Spaces and dashes are fine.",
+          "default": "",
+          "max_length": 64,
+          "sensitive": true
+        },
+        "digits": {
+          "type": "enum",
+          "label": "Digits",
+          "default": "6",
+          "options": [
+            {
+              "value": "6",
+              "label": "6"
+            },
+            {
+              "value": "8",
+              "label": "8"
+            }
+          ]
+        },
+        "period": {
+          "type": "enum",
+          "label": "New code every",
+          "default": "30",
+          "options": [
+            {
+              "value": "30",
+              "label": "30 seconds"
+            },
+            {
+              "value": "60",
+              "label": "60 seconds"
+            }
+          ]
+        },
+        "color": {
+          "type": "color",
+          "label": "Color",
+          "description": "For the name and the padlock.",
+          "default": "#B48CFF"
+        }
+      }
+    },
+    "account6": {
+      "type": "group",
+      "label": "Account 6",
+      "description": "Leave the secret empty to skip this account.",
+      "fields": {
+        "name": {
+          "type": "string",
+          "label": "Name",
+          "description": "Up to 12 letters, such as GitHub or AWS.",
+          "default": "",
+          "max_length": 12
+        },
+        "secret": {
+          "type": "string",
+          "label": "Secret key",
+          "description": "The setup key from the service, in base32 (letters A-Z and digits 2-7). Spaces and dashes are fine.",
+          "default": "",
+          "max_length": 64,
+          "sensitive": true
+        },
+        "digits": {
+          "type": "enum",
+          "label": "Digits",
+          "default": "6",
+          "options": [
+            {
+              "value": "6",
+              "label": "6"
+            },
+            {
+              "value": "8",
+              "label": "8"
+            }
+          ]
+        },
+        "period": {
+          "type": "enum",
+          "label": "New code every",
+          "default": "30",
+          "options": [
+            {
+              "value": "30",
+              "label": "30 seconds"
+            },
+            {
+              "value": "60",
+              "label": "60 seconds"
+            }
+          ]
+        },
+        "color": {
+          "type": "color",
+          "label": "Color",
+          "description": "For the name and the padlock.",
+          "default": "#2ED3C6"
+        }
+      }
+    }
+  }
+}
