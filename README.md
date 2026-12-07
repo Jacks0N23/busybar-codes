@@ -21,7 +21,7 @@ A shown code turns over by itself and hides again after at least 30 seconds, at 
 
 ## Settings
 
-Change them in the BUSY Bar's local web interface (http://10.0.4.20 over USB): Apps, 2FA Codes, Setup. Text fields cannot be typed on the bar itself. There are six slots, **Account 1** to **Account 6**; a slot with an empty secret is skipped. Each has:
+Change them in the BUSY Bar's local web interface (http://10.0.4.20 over USB): Apps, 2FA Codes. Text fields cannot be typed on the bar itself. A running app picks up the change within five seconds. There are six slots, **Account 1** to **Account 6**; a slot with an empty secret is skipped. Each has:
 
 - **Name**: up to 12 letters, shown on the front screen.
 - **Secret key**: the service's setup key in base32 (A–Z, 2–7). Spaces, dashes, lower case and `=` padding are fine. A key that is not base32 shows as "Bad secret".
@@ -31,9 +31,13 @@ Change them in the BUSY Bar's local web interface (http://10.0.4.20 over USB): A
 
 Only SHA-1 is supported, as used by nearly every service.
 
+**Already have the account in an authenticator app?** The bar needs the account's setup key. Some authenticator apps and password managers show it in the account's details; Google Authenticator does not. The easy way: on the service, set up the authenticator app again (often "Change" next to two-factor sign-in) and add the new key both to your phone and to the bar. Both then show the same codes.
+
+To remove an account, clear its secret key; the bar drops it within five seconds. Neither the web page nor the bar shows a saved key, as in most authenticator apps: if you lose it, set up two-factor sign-in on the service again.
+
 ## Security
 
-The BUSY Bar keeps app settings, secret keys included, as plain text: `sensitive` only hides the field on screen. They can be read through the bar's API over USB without a password, over Wi-Fi when its HTTP API is turned on, and through BUSY Cloud when the bar is linked to an account. Anyone with the bar in their hands, or with access to the BUSY account, can copy the keys. Do not add your most important accounts (bank, main email, password manager), and give the Wi-Fi HTTP API a password if you turn it on.
+The BUSY Bar keeps app settings, secret keys included, as plain text: `sensitive` only hides the field on screen. They can be read through the bar's API over USB without a password, over Wi-Fi when its HTTP API is turned on, and through BUSY Cloud when the bar is linked to an account. Anyone with the bar in their hands, or with access to the BUSY account, can copy the keys. Do not add your most important accounts (bank, main email, password manager), and give the Wi-Fi HTTP API a password if you turn it on. Before you delete the app, clear every secret key: deleting an app can leave its settings, keys included, on the bar.
 
 On its side the app draws codes only on the front display, only on request, hides them again by itself, never draws a digit of a code on the back display, and makes no network request: it talks only to the bar it runs on.
 

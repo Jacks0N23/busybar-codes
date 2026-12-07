@@ -109,7 +109,7 @@ function front(state: State): Element[] {
     return [
       icon(lockIcon(GRAY_LOCK, false)),
       nameLine(account),
-      text("f_line2", state.fixHint ? "Fix in Setup" : "Bad secret", TEXT_X, LINE_2, "small", state.fixHint ? WHITE : ERROR),
+      text("f_line2", state.fixHint ? "Fix on web" : "Bad secret", TEXT_X, LINE_2, "small", state.fixHint ? WHITE : ERROR),
       NO_TRACK,
       NO_BAR,
       ...position,
@@ -184,9 +184,9 @@ function back(state: State): Element[] {
 
   if (demo) {
     elements.push(
-      b(text("b_h1", "ADD YOUR ACCOUNTS IN SETUP:", 2, 32, "small", "#888888FF")),
+      b(text("b_h1", "ADD YOUR ACCOUNTS:", 2, 32, "small", "#888888FF")),
       b(text("b_h2", "Bar's web page > Apps >", 2, 43, "small", "#AAAAAAFF")),
-      b(text("b_h3", "2FA Codes > Setup", 2, 52, "small", "#AAAAAAFF")),
+      b(text("b_h3", "2FA Codes", 2, 52, "small", "#AAAAAAFF")),
       b(text("b_h4", "Over USB: http://10.0.4.20", 2, 66, "small", "#888888FF")),
     );
   }

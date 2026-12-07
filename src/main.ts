@@ -13,6 +13,8 @@ import { frame } from "./ui.ts";
 const SHOW_MS = 30_000;
 /** While nothing is shown, the clock is looked at this often: it may be set by then, or lost. */
 const CLOCK_CHECK_MS = 60_000;
+/** While no code is shown, the settings are read again this often: an account saved on the web page shows up on its own. */
+const SETTINGS_CHECK_MS = 5_000;
 /** A clock before this year has not been set: the bar starts from an old date until it learns the time. */
 const FIRST_YEAR = 2025;
 
@@ -30,9 +32,13 @@ class App {
   private clockSet = true;
   private ready = false;
   private stopped = false;
+  /** The settings as last read, to tell when they change; and whether a read is out now. */
+  private settingsText = "";
+  private reading = false;
 
   private ticker: ReturnType<typeof setTimeout> | undefined;
   private readonly clock = setInterval(() => this.checkClock(), CLOCK_CHECK_MS);
+  private readonly settingsCheck = setInterval(() => void this.reload().catch(report), SETTINGS_CHECK_MS);
   private readonly unbind = listen("input", (event) => this.onInput(event));
 
   start(): void {
@@ -45,12 +51,40 @@ class App {
   }
 
   private async begin(): Promise<void> {
-    const accounts = readAccounts(await readSettings());
-    if (accounts.length > 0) this.accounts = accounts;
-    console.log(`${APP}: ${accounts.length > 0 ? `${accounts.length} account(s)` : "demo account"}`);
+    const values = await readSettings();
+    this.settingsText = JSON.stringify(values);
+    this.useAccounts(readAccounts(values));
     this.ready = true;
     this.checkClock();
     this.draw();
+  }
+
+  /** The accounts to show, the demo when there are none; the selection stays on the same name where it can. */
+  private useAccounts(accounts: readonly Account[]): void {
+    const name = this.accounts[this.index].name;
+    this.accounts = accounts.length > 0 ? accounts : [DEMO];
+    const same = this.accounts.findIndex((a) => a.name === name);
+    this.index = same >= 0 ? same : Math.min(this.index, this.accounts.length - 1);
+    console.log(`${APP}: ${accounts.length > 0 ? `${accounts.length} account(s)` : "demo account"}`);
+  }
+
+  /** Reads the settings again; when they changed on the web page, shows the new accounts at once. */
+  private async reload(): Promise<void> {
+    if (!this.ready || this.stopped || this.shown || this.reading) return;
+    this.reading = true;
+    try {
+      const values = await readSettings();
+      // A read that failed changes nothing: the accounts on screen stay.
+      if (values === null || this.stopped || this.shown) return;
+      const text = JSON.stringify(values);
+      if (text === this.settingsText) return;
+      this.settingsText = text;
+      this.fixHint = false;
+      this.useAccounts(readAccounts(values));
+      this.draw();
+    } finally {
+      this.reading = false;
+    }
   }
 
   /** `Date.now()` on the bar is UTC whatever time zone the bar is set to, as TOTP wants it. */
@@ -157,6 +191,7 @@ class App {
     this.stopped = true;
     this.hide();
     clearInterval(this.clock);
+    clearInterval(this.settingsCheck);
     this.screen.close();
     // Not from inside the handler that is running now: the app would end while it still runs.
     setTimeout(this.unbind, 0);
