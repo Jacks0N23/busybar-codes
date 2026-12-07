@@ -2,7 +2,7 @@
   "format_version": 1,
   "id": "io.github.jacks0n23.codes",
   "name": "2FA Codes",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "api_version": "27.14.0",
   "description": "Your two-factor codes on your desk: TOTP for up to six accounts, hidden until you press OK.",
   "author": "Jacks0N23"
